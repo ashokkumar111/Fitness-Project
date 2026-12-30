@@ -1,5 +1,4 @@
 package com.fitness.gateway;
-/*
 
 import com.fitness.gateway.user.RegisterRequest;
 import com.fitness.gateway.user.UserService;
@@ -14,12 +13,23 @@ import org.springframework.web.server.WebFilter;
 import org.springframework.web.server.WebFilterChain;
 import reactor.core.publisher.Mono;
 
+/**
+ * In JWT/Access token, we have user details like email, first name, last name, and keycloakId. jo ki keycloak se generate hota hai.
+ * KeycloakUserSyncFilter:-
+ *   1.intercepts every request
+ *   2.get the JWT/Access token from the request header
+ *   3.it extract user details from the token
+ *   4. it checks if the user already exists in the database or not, if not so save the user details in the database.
+ * **/
+
 @Component
 @Slf4j
 @RequiredArgsConstructor
 public class KeycloakUserSyncFilter implements WebFilter {
     private final UserService userService;
 
+
+/**This method will execute in each incoming request**/
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
         String token = exchange.getRequest().getHeaders().getFirst("Authorization");
@@ -77,4 +87,3 @@ public class KeycloakUserSyncFilter implements WebFilter {
         }
     }
 }
-*/

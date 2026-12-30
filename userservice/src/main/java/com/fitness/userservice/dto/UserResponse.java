@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 @Data
 public class UserResponse {
     private String id;
-    //private String keycloakId;
+    private String keycloakId;
     private String email;
     private String password;
     private String firstName;
@@ -70,5 +70,13 @@ public class UserResponse {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public String getKeycloakId() {
+        return keycloakId;
+    }
+
+    public void setKeycloakId(String keycloakId) {
+        this.keycloakId = keycloakId;
     }
 }

@@ -16,7 +16,7 @@ public class RegisterRequest {
     @Size(min = 6, message = "Password must have at least 6 characters")
     private String password;
 
-    //private String keycloakId;
+    private String keycloakId;
 
     private String firstName;
     private String lastName;
@@ -26,9 +26,10 @@ public class RegisterRequest {
 
     }
 
-    public RegisterRequest(String email, String password, String firstName, String lastName) {
+    public RegisterRequest(String email, String password, String keycloakId, String firstName, String lastName) {
         this.email = email;
         this.password = password;
+        this.keycloakId = keycloakId;
         this.firstName = firstName;
         this.lastName = lastName;
     }
@@ -38,6 +39,7 @@ public class RegisterRequest {
         return "RegisterRequest{" +
                 "email='" + email + '\'' +
                 ", password='" + password + '\'' +
+                ", keycloakId='" + keycloakId + '\'' +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
                 '}';
@@ -73,5 +75,13 @@ public class RegisterRequest {
 
     public void setLastName(String lastName) {
         this.lastName = lastName;
+    }
+
+    public String getKeycloakId() {
+        return keycloakId;
+    }
+
+    public void setKeycloakId(String keycloakId) {
+        this.keycloakId = keycloakId;
     }
 }
